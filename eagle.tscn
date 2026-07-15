@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dcugy7tu7udbv"]
+
+[ext_resource type="Script" uid="uid://bwfrbvmtp1v1d" path="res://scripts/enemy.gd" id="1_jdxlk"]
+[ext_resource type="Texture2D" uid="uid://cvdvtmrs65c3j" path="res://assets/sprites/eagle-attack.png" id="2_jdxlk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2fde"]
+atlas = ExtResource("2_jdxlk")
+region = Rect2(0, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wwoj"]
+atlas = ExtResource("2_jdxlk")
+region = Rect2(40, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ohb7"]
+atlas = ExtResource("2_jdxlk")
+region = Rect2(80, 0, 40, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32mqa"]
+atlas = ExtResource("2_jdxlk")
+region = Rect2(120, 0, 40, 41)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j8iw7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2fde")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wwoj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ohb7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32mqa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dsoax"]
+radius = 13.0
+height = 26.0
+
+[node name="Eagle" type="CharacterBody2D" unique_id=183463248]
+script = ExtResource("1_jdxlk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=815496467]
+sprite_frames = SubResource("SpriteFrames_j8iw7")
+autoplay = "default"
+frame_progress = 0.48140883
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=570739376]
+position = Vector2(-3, 5)
+shape = SubResource("CapsuleShape2D_dsoax")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1910214457]
+position = Vector2(-8, -11)
+rect = Rect2(-10, -10, 36, 40)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

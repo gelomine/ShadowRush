@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cni8aoc307boc"]
+
+[ext_resource type="Script" uid="uid://ck412eikpvtl5" path="res://scripts/main_menu.gd" id="1_06t4h"]
+[ext_resource type="FontFile" uid="uid://c63f7ue8rab5w" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://c2m3kw7tspv13" path="res://assets/sprites/background.png" id="3_jix8l"]
+
+[node name="MainMenu" type="Control" unique_id=1821243484]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_06t4h")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=699139425]
+modulate = Color(0.5729883, 0.5729883, 0.5729883, 1)
+layout_mode = 0
+offset_right = 384.0
+offset_bottom = 241.0
+texture = ExtResource("3_jix8l")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2115642458]
+layout_mode = 0
+offset_right = 137.0
+offset_bottom = 242.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1509013910]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Separator" type="Control" parent="MarginContainer/VBoxContainer" unique_id=109040018]
+layout_mode = 2
+
+[node name="Game Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1219803904]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_fu7sn")
+text = "SHADOW
+  RUSH"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2137171553]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=164142137]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="Separator2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=56260010]
+layout_mode = 2
+
+[node name="PLAY" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=265117405]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_fu7sn")
+text = "PLAY
+"
+
+[node name="Separator3" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1767914053]
+layout_mode = 2
+
+[node name="QUIT" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=810449364]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_fu7sn")
+text = "QUIT
+
+"

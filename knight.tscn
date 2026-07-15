@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cuglvpqndq6yx"]
+
+[ext_resource type="Script" uid="uid://bwfrbvmtp1v1d" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://xenrrdp578mt" path="res://assets/sprites/lancelot_.png" id="2_4ra3w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
+atlas = ExtResource("2_4ra3w")
+region = Rect2(128, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
+atlas = ExtResource("2_4ra3w")
+region = Rect2(224, 192, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j8iw7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uy6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4w8v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8iw7"]
+size = Vector2(11, 17)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=183463248]
+script = ExtResource("1_md0e3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=815496467]
+sprite_frames = SubResource("SpriteFrames_j8iw7")
+autoplay = "default"
+frame_progress = 0.8699788
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=570739376]
+position = Vector2(0.5, 2.5)
+shape = SubResource("RectangleShape2D_j8iw7")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1910214457]
+position = Vector2(0, 2)
+rect = Rect2(-6, -9, 13, 19)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
